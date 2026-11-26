@@ -65,10 +65,12 @@ Use Left and Right to switch dialog tabs. In Settings, use Up and Down to select
 
 | Provider | Credential | Composer meter | Details |
 | --- | --- | --- | --- |
-| OpenAI | Active OpenCode OAuth connection | ChatGPT rate-limit windows | Reset time and available banked resets |
+| OpenAI | Active OpenCode OAuth connection; token-sharing also requires a matching file-backed Codex login | ChatGPT rate-limit windows | Reset time and, for legacy OAuth, available banked resets |
 | OpenRouter | Active OpenCode API-key connection | Finite key cap, percent used, and spent amount | Key cap, remaining amount, total usage, and account credits |
 
 The meter always follows the selected model's provider. It does not reuse usage data from another provider.
+
+For ChatGPT token-sharing, the plugin reads the local Codex login without modifying or refreshing it. It checks that the active OpenCode app is registered to the Codex account before reading shared plan usage. Sign in to Codex with the same account if the companion credential expires. Keychain-backed Codex credentials are not supported.
 
 ## UI examples
 

@@ -67,7 +67,7 @@ export default Plugin.define({
         return current
       })().catch(async (error) => {
         const message = error instanceof Error ? error.message : "Usage is temporarily unavailable."
-        const current = entry.current.windows.length
+        const current = id !== "openai" && entry.current.windows.length
           ? { ...entry.current, status: "stale" as const, error: message }
           : { ...emptySnapshot(id), error: message }
         entry.current = current
